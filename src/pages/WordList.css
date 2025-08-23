@@ -1,0 +1,81 @@
+.page-container {
+  padding: 20px;
+}
+
+.list-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.word-card {
+  position: relative;
+  border: 1px solid #ddd;
+  padding: 16px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+
+.type {
+  background: #f0f0f0;
+  padding: 3px 6px;
+  border-radius: 5px;
+  font-size: 0.8em;
+}
+
+.v-arrow-btn {
+  position:absolute;
+  bottom: 15px;
+  right:20px;
+  width:30px;
+  height: 30px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+
+}
+
+.v-arrow-btn:hover {
+  background-color: transparent !important;
+}
+.v-arrow-btn::before {
+  content: "";
+  bottom: 15px;
+  right:20px;
+  display: block;
+  width: 15px;
+  height: 15px;
+  border-left: 3px solid #868484;
+  border-bottom: 3px solid #868484;
+  transform: rotate(-45deg);
+  margin: auto;
+}
+
+/* 확장 시 화살표 회전 */
+.v-arrow-btn.open::before {
+  transition: rotate 0.2 ease;
+  transform: rotate(135deg); /* 위쪽 화살표 */
+}
+
+/* 슬라이드 애니메이션 */
+.expandable {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease;
+}
+
+.expandable.expanded {
+  max-height: 500px; /* 충분히 크게 설정 */
+}
+
+.example {
+  list-style-type: "- ";
+  margin-top: 8px;
+  margin-left: 20px;
+  font-style: italic;
+  color: #555;
+}

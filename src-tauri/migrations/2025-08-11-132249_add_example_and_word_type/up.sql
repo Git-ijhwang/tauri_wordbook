@@ -1,0 +1,3 @@
+ALTER TABLE words ADD COLUMN example TEXT;
+
+ALTER TABLE words ADD COLUMN word_type TEXT;

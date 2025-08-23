@@ -1,0 +1,24 @@
+-- Your SQL goes here
+DROP TABLE IF EXISTS words;
+DROP TABLE IF EXISTS definitions;
+DROP TABLE IF EXISTS examples;
+
+CREATE TABLE words (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    english TEXT NOT NULL
+);
+
+CREATE TABLE definitions (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    word_id INTEGER NOT NULL,
+    meaning TEXT NOT NULL,
+    word_type TEXT,
+    FOREIGN KEY (word_id) REFERENCES words(id) ON DELETE CASCADE
+);
+
+CREATE TABLE examples (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    word_id INTEGER NOT NULL,
+    sentence TEXT NOT NULL,
+    FOREIGN KEY (word_id) REFERENCES words(id) ON DELETE CASCADE
+);
